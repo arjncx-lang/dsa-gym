@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The logo is the app's own two ideas, stacked:
+    - the progress ring that sits on every exercise card, part way round in the clay colour
+      that the app reserves exclusively for mastery
+    - a dumbbell inside it, because the whole premise is that these are reps, not lessons
+
+  Everything stays inside the 72dp safe zone (radius 36 from the centre at 54,54), so no
+  launcher mask can clip it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- The untouched ring -->
+    <path
+        android:pathData="M24,54 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0"
+        android:strokeColor="#32373D"
+        android:strokeWidth="3.5" />
+
+    <!-- Progress, three quarters of the way round. Clay = mastery. -->
+    <path
+        android:pathData="M54,24 A30,30 0 1,1 24,54"
+        android:strokeColor="#C9A227"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round" />
+
+    <!-- Dumbbell, in the single sage accent -->
+    <path
+        android:pathData="M45,54 L63,54"
+        android:strokeColor="#7FA88C"
+        android:strokeWidth="6"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M42,46 L42,62"
+        android:strokeColor="#7FA88C"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M66,46 L66,62"
+        android:strokeColor="#7FA88C"
+        android:strokeWidth="7"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M35,49 L35,59"
+        android:strokeColor="#7FA88C"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M73,49 L73,59"
+        android:strokeColor="#7FA88C"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round" />
+</vector>
