@@ -32,7 +32,10 @@ data class GameUiState(
 data class AnswerFeedback(
     val memoryState: String,
     val missedStep: String,
-    val correctAnswer: String
+    val correctAnswer: String,
+    /** What the answer the player actually tapped means. A wrong answer is a diagnosis. */
+    val yourAnswer: String,
+    val whyYourAnswerIsWrong: String
 )
 
 class GenericGameViewModel(
@@ -139,7 +142,9 @@ class GenericGameViewModel(
                 feedback = if (sessionJustCompleted) null else AnswerFeedback(
                     memoryState = q.memoryState,
                     missedStep = q.invisibleSteps.first(),
-                    correctAnswer = q.correctAnswer
+                    correctAnswer = q.correctAnswer,
+                    yourAnswer = selected,
+                    whyYourAnswerIsWrong = q.noteFor(selected)
                 ),
                 sessionComplete = sessionJustCompleted
             )

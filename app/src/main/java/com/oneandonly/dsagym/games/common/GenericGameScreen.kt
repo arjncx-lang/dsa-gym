@@ -103,6 +103,8 @@ fun GenericGameScreen(
                     memoryState = state.feedback!!.memoryState,
                     missedStep = state.feedback!!.missedStep,
                     correctAnswer = state.feedback!!.correctAnswer,
+                    yourAnswer = state.feedback!!.yourAnswer,
+                    whyYourAnswerIsWrong = state.feedback!!.whyYourAnswerIsWrong,
                     onContinue = viewModel::dismissFeedback
                 )
             } else {

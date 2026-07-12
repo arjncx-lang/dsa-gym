@@ -138,14 +138,10 @@ object SkillRegistry {
     val all: List<SkillDefinition> = listOf(
         // ---------------- Foundation ----------------
         skill("var.memory_box", "Memory Box", "📦", CATEGORY_VARIABLE_MEMORY, LoadColor.ONE, 3000),
-        skill("var.replace_value", "Replace Value", "🔄", CATEGORY_VARIABLE_MEMORY, LoadColor.ONE, 3000),
-        skill("var.recall", "Variable Recall", "🧠", CATEGORY_VARIABLE_MEMORY, LoadColor.ONE, 3000),
 
         skill("wm.hold_that_number", "Hold That Number", "🌪", CATEGORY_WORKING_MEMORY, LoadColor.THREE, 4500),
-        skill("wm.value_chain", "Value Chain", "🔗", CATEGORY_WORKING_MEMORY, LoadColor.TWO, 4000),
 
         skill("assign.old_new", "Old to New Value", "➡️", CATEGORY_ASSIGNMENT, LoadColor.ONE, 3000),
-        skill("assign.replace_memory", "Replace Memory", "✍️", CATEGORY_ASSIGNMENT, LoadColor.ONE, 3000),
 
         skill("op.symbol_match", "Symbol Match", "🔣", CATEGORY_OPERATOR, LoadColor.ONE, 2500),
 
@@ -223,11 +219,17 @@ object SkillRegistry {
         // ---------------- Thinking ----------------
         skill("acc.piggy_bank", "Piggy Bank", "🐷", CATEGORY_ACCUMULATOR, LoadColor.TWO, 3500,
             prerequisiteSkillIds = listOf("assign.old_new")),
+        // The compound rep. It needs the running total AND the lookup to be automatic on their
+        // own, because it asks for both inside a single beat.
+        skill("acc.sum_as_you_go", "Sum As You Go", "🔋", CATEGORY_ACCUMULATOR, LoadColor.THREE, 4500,
+            prerequisiteSkillIds = listOf("acc.piggy_bank", "loop.find_numbers_position")),
 
         skill("sub.replace_everything", "Replace Everything", "🔍", CATEGORY_SUBSTITUTION, LoadColor.THREE, 4000),
 
         skill("expr.runs_first", "Which Part Runs First", "🎯", CATEGORY_EXPRESSION, LoadColor.THREE, 4500,
             prerequisiteSkillIds = listOf("sub.replace_everything")),
+        skill("expr.step_counter", "Step Counter", "🪜", CATEGORY_EXPRESSION, LoadColor.THREE, 5000,
+            prerequisiteSkillIds = listOf("expr.runs_first")),
         skill("expr.inside_out", "Inside Out", "🧩", CATEGORY_EXPRESSION, LoadColor.FOUR, 5500,
             prerequisiteSkillIds = listOf("expr.runs_first")),
 
@@ -236,7 +238,6 @@ object SkillRegistry {
         skill("sim.ram", "Become RAM", "🖥", CATEGORY_SIMULATOR, LoadColor.FOUR, 5000,
             prerequisiteSkillIds = listOf("sub.replace_everything")),
 
-        skill("pred.predict_output", "Predict Output", "🔮", CATEGORY_PREDICTION, LoadColor.THREE, 4500),
         skill("pred.mental_replay", "Mental Replay", "👁", CATEGORY_PREDICTION, LoadColor.FOUR, 5000),
 
         skill("trans.both_ways", "Translate Both Ways", "📖", CATEGORY_TRANSLATION, LoadColor.THREE, 5000),

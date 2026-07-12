@@ -35,6 +35,25 @@ class GameCatalogTest {
         }
     }
 
+    /**
+     * A wrong answer has to teach. Every option a player can actually tap, in every round of
+     * every game, must come back with a sentence explaining what tapping it meant.
+     */
+    @Test
+    fun `every wrong option explains itself`() {
+        GameCatalog.all.forEach { game ->
+            repeat(100) {
+                val q = game.generator()
+                q.options.filter { it != q.correctAnswer }.forEach { wrong ->
+                    assertTrue(
+                        "${game.id}: option '$wrong' has no explanation",
+                        q.noteFor(wrong).isNotBlank()
+                    )
+                }
+            }
+        }
+    }
+
     @Test
     fun `correct answer moves between rounds`() {
         GameCatalog.all.forEach { game ->
