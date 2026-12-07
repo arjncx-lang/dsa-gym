@@ -86,3 +86,10 @@ Kotlin · Jetpack Compose · Material 3 · Room · WorkManager · Navigation Com
 ---
 
 <sub>Built with <a href="https://claude.com/claude-code">Claude Code</a>.</sub>
+
+---
+
+## FAQ
+
+- **What is DSA Gym?**
+  DSA Gym is a free, open-source Android trainer built in Kotlin to practice data structures and algorithms mental models across 55 endless exercises and 33 cognitive skills.
